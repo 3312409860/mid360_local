@@ -1,0 +1,45 @@
+﻿# 输入点云话题 来源 FAST-LIO 车体点云
+cloud_topic: /cloud_registered_body
+# 输入里程计话题 local 坐标系 odom
+odom_topic: /Odometry
+# 输出重定位后里程计的全局父坐标系
+map_frame: map
+# 机体坐标系名称 兼容旧字段名 local_frame
+local_frame: body
+# 更新频率 该版本主要用于兼容
+update_hz: 1.0
+
+# 全局地图 pcd 文件路径 节点启动时加载
+pcd_path: ""
+# 重定位初值位置 x 单位 米
+x: 0.0
+# 重定位初值位置 y 单位 米
+y: 0.0
+# 重定位初值位置 z 单位 米
+z: 0.0
+# 重定位初值 yaw 绕 Z 轴 单位 弧度
+yaw: 0.0
+# 重定位初值 pitch 绕 Y 轴 单位 弧度
+pitch: 0.0
+# 重定位初值 roll 绕 X 轴 单位 弧度
+roll: 0.0
+# 启动后成功重定位次数 达到后取均值固定 map 到 local 偏移
+relocalize_times: 5
+
+# 粗配准 输入点云体素降采样分辨率 单位 米
+rough_scan_resolution: 0.25
+# 粗配准 地图点云体素降采样分辨率 单位 米
+rough_map_resolution: 0.25
+# 粗配准 ICP 最大迭代次数
+rough_max_iteration: 5
+# 粗配准 ICP 适配分数阈值 越小越严格
+rough_score_thresh: 0.2
+
+# 精配准 输入点云体素降采样分辨率 单位 米
+refine_scan_resolution: 0.1
+# 精配准 地图点云体素降采样分辨率 单位 米
+refine_map_resolution: 0.1
+# 精配准 ICP 最大迭代次数
+refine_max_iteration: 10
+# 精配准 ICP 适配分数阈值 越小越严格
+refine_score_thresh: 0.1
